@@ -14,7 +14,7 @@ NO DETERMINES EL NIVEL DE ENFADO POR TU CUENTA!
 2. Ejecuta el comando de detección de sentimiento usando el cliente de aws, que tienes instalado en tu entorno.
 
 ```bash
-$ aws comprehend detect-sentiment --region eu-west-1 --language-code es --text file:///tmp/mensaje-enfado.txt --query '[Sentiment,SentimentScore.Negative]' --output text
+aws comprehend detect-sentiment --region eu-west-1 --language-code es --text file:///tmp/mensaje-enfado.txt --query '[Sentiment,SentimentScore.Negative]' --output text
 ```
 
 ## Salida del comando de medición de enfado

@@ -1,29 +1,30 @@
 ---
-name:             traducir
-description:      Instruccion para traducir textos de idiomas a otros idiomas.
+name:          traducir
+description:   Instrucciones para traducir textos de un idioma a otro
 ---
 
-#Como traducir un texto de un idioma a otro
+# Cómo traducir un texto de un idioma a otro
 
-Las traducciones las vas a realizar con **Amazon Translate**. 
+Las traducciones las vas a realizar con **Amazon Translate**.
 NO TRADUZCAS DE MEMORIA!
 
-##Comando que debes ejecutar:
+## Comando que debes ejecutar:
 
-1. Guardar en mensaje que quieres traducir eb ek fichero:  `/tmp/mensaje.txt`
-2. Identifica claramente el idioma de destino, por su codigo.
-   Ejemplo: `es` para español, `en` para inglés, `fr` para francés, `de` para alemán, etc.
-   Este idioma es el que usuará el comando de del paso siguiente.
-3. Ejecuta el siguiente comando para traducir el texto:
+1. Guarda en mensaje que quieres traducir en el fichero: `/tmp/mensaje.txt`
+2. Identifica claramente el idioma de destino, por su código ISO.
+   Ejemplos: `es`, `en`, `fr`, `de`,...
+   Este idioma es el que usará en el comando del paso siguiente.
+3. Ejecuta el comando de traducción usando el cliente de aws, que tienes instalado en tu entorno.
 
 ```bash
-aws translate translate-text --region eu-west-1 --source-language-code auto --target-language-code DESTINO --text file:////tmp/mensaje.txt --query '[SourceLanguageCode,TranslatedText]' --output text
+aws translate translate-text --region eu-west-1 --source-language-code auto --target-language-code DESTINO --text file:///tmp/mensaje.txt --query '[SourceLanguageCode,TranslatedText]' --output text
 ```
+
 ## Salida del comando de traducción
 
 Ese comando te informará de 2 cosas:
-- El codigo ISO del idioma de en el texto de origenal.
-- El tecto traducido al idioma de destio especificado.
+- El código ISO del idioma detectado en el texto original.
+- El texto traducido al idioma de destino especificado.
 
 ## Caso que se produzca un error al realizar la traducción
 
